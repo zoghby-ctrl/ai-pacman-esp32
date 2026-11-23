@@ -24,12 +24,15 @@ constexpr int EnterDeadZone = 520;
 constexpr int ExitDeadZone = 380;
 
 struct Button {
-    uint8_t pin;
-    uint8_t activeLevel;
+    const uint8_t pin;
+    const uint8_t activeLevel;
     uint8_t raw = HIGH;
     uint8_t stable = HIGH;
     uint32_t changedAt = 0;
     uint32_t presses = 0;
+
+    Button(uint8_t inputPin, uint8_t pressedLevel)
+        : pin(inputPin), activeLevel(pressedLevel) {}
 
     void begin() {
         pinMode(pin, activeLevel == LOW ? INPUT_PULLUP : INPUT_PULLDOWN);
