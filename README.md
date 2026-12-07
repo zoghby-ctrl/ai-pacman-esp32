@@ -2,6 +2,12 @@
 
 A university maze-chase project with an original maze and geometric artwork. A laptop runs Pygame and the ghost's search. An ESP32 DevKit V1 reads a joystick and two buttons over USB serial and shows game feedback on five LEDs and an active buzzer.
 
+## Play the browser arcade with the ESP32
+
+[Download the complete arcade ZIP](Pacman_Arcade_ESP32.zip?raw=1) and extract it. In Arduino IDE, upload the included [controller sketch](arcade/PacmanController/PacmanController.ino). Close Serial Monitor, open `pacman_game/index.html` from the extracted ZIP in desktop Chrome or Edge, and click **Connect ESP32**.
+
+Press the GPIO25 button to start, pause, or resume. Click the joystick to select a ghost, then press the GPIO26 button to cycle that ghost's algorithm. The browser game and the Pygame version below each use their own controller firmware. [Arcade wiring and test guide](arcade/SETUP.md)
+
 ## Start on a laptop
 
 Use Python 3.12. Run these commands from the repository folder in PowerShell.
