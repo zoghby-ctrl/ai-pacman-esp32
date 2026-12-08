@@ -35,6 +35,16 @@ python -m maze_chase --compare
 
 For the playable desktop game, install the dependencies in `requirements.txt` and run `python -m maze_chase`. For USB play, use the PlatformIO firmware under `firmware/`. Each edition has its own serial protocol. [Desktop installation and controls](docs/desktop.md) · [Desktop USB protocol](docs/serial.md)
 
+## Train a ghost and tune its learning settings
+
+The Q-learning experiment trains nine settings on the desktop maze, selects one on validation starts, then compares it with random movement and a BFS reference on separate test starts. Run it with Python 3.12 from the repository root.
+
+```sh
+python -m maze_chase --learn
+```
+
+With a stationary Pac-Man, the trained ghost made **300 captures in 300 trials**. Random movement made **23 captures**. The trained ghost matched the BFS reference at **15.64 mean moves per trial**. [Experiment methods and results](docs/experiment.md) · [Discussion-day demo](docs/demo.md)
+
 ## Repository guide
 
 | Location | Contents |
@@ -45,4 +55,4 @@ For the playable desktop game, install the dependencies in `requirements.txt` an
 | [examples/search-fragments/](examples/search-fragments/) | Python excerpts from the console game |
 | [tests/](tests/) | Desktop game, search, and controller tests |
 
-GitHub Actions runs the desktop tests, exercises the depth-limited comparison, and builds the PlatformIO firmware. The arcade setup guide records separate browser, Arduino, and physical controller checks. [CI workflow](.github/workflows/ci.yml) · [Arcade verification](arcade/SETUP.md#verification)
+GitHub Actions runs the desktop tests and both AI experiments and builds the PlatformIO firmware. The arcade setup guide records separate browser, Arduino, and physical controller checks. [CI workflow](.github/workflows/ci.yml) · [Arcade verification](arcade/SETUP.md#verification)

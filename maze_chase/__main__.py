@@ -1,4 +1,4 @@
-"""Run the Pygame application or print the fixed search comparison."""
+"""Play the Pygame game or run the search and learning experiments."""
 
 import argparse
 import os
@@ -22,8 +22,14 @@ def main():
     parser.add_argument("--port", help="ESP32 port, for example COM5 or /dev/ttyUSB0")
     parser.add_argument("--depth", type=int, choices=range(17), default=8, metavar="0–16",
                         help="DLS depth limit (default 8)")
-    parser.add_argument("--compare", action="store_true", help="print the fixed comparison and exit")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--compare", action="store_true", help="print the fixed comparison and exit")
+    mode.add_argument("--learn", action="store_true", help="train and benchmark a Q-learning ghost")
     options = parser.parse_args()
+    if options.learn:
+        from .learning import print_experiment
+        print_experiment()
+        return
     if options.compare:
         print(f"Same start and goal for all searches. DLS depth limit {options.depth}.")
         print(f"{'AI':<5}{'Expanded':>10}{'Steps':>8}{'Cost':>8}{'Time (us)':>12}")
